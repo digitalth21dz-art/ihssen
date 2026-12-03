@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Invitation à célébrer la réussite au Baccalauréat de Yacine."
+    />
+    <title>Invitation au mariage</title>
+    <meta name="description" content="Découvrez l'invitation au mariage de Ihssen et Hicham, le 26 décembre 2026. Nous serons heureux de partager avec vous ce merveilleux moment de joie et de bonheur.">
+    <link rel="stylesheet" href="./index-BOe6Wv2R.css" />
+    <style>
+      :root {
+        --color-cherry-rose: #7a1e1e;
+        --color-rosewood: #5c1414;
+        --color-hot-berry: #8b2e2e;
+        --color-soft-blossom: #e8b7a7;
+        --color-bone: #f5dbc4;
+        --color-olive-wood: #3b2418;
+        --color-dusty-olive: #654333;
+        --lav-50: #fff7f0;
+        --lav-100: #f5dbc4;
+        --lav-200: #e8b7a7;
+        --lav-300: #c98978;
+        --lav-400: #a64b42;
+        --lav-500: #8b2e2e;
+        --lav-600: #7a1e1e;
+        --lav-700: #5c1414;
+        --lav-800: #4a2d20;
+        --lav-900: #3b2418;
+      }
+
+      .hero-names .name-primary {
+        text-shadow: 0 2px 4px rgb(92 20 20 / 55%), 0 0 2px #fff;
+      }
+
+      .countdown-section::before {
+        background: radial-gradient(circle, rgb(126 151 170 / 16%) 0%, transparent 70%);
+      }
+
+      #coverPage {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        background: url("./bg.PNG") center / cover no-repeat;
+        cursor: pointer;
+      }
+
+      #coverPage[hidden] {
+        display: none;
+      }
+
+      #coverPage::before {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: rgb(0 0 0 / 25%);
+        content: "";
+      }
+
+      #videoOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+      }
+
+      #coverVideo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      #videoError {
+        position: absolute;
+        z-index: 2;
+        right: 1rem;
+        bottom: 1rem;
+        left: 1rem;
+        color: #fff;
+        text-align: center;
+        font: 1rem Arial, sans-serif;
+      }
+
+      #audioError {
+        position: absolute;
+        z-index: 2;
+        top: 1rem;
+        right: 1rem;
+        left: 1rem;
+        color: #fff;
+        text-align: center;
+        font: 1rem Arial, sans-serif;
+        text-shadow: 0 1px 4px #000;
+      }
+
+      #videoError button {
+        display: block;
+        margin: 0.75rem auto;
+        padding: 0.6rem 1rem;
+        cursor: pointer;
+      }
+
+      .music-toggle {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        z-index: 100;
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+        border: 1px solid var(--lav-300);
+        border-radius: 50%;
+        background: var(--lav-100);
+        color: var(--lav-900);
+        box-shadow: 0 2px 8px #0003;
+        cursor: pointer;
+      }
+
+      .music-toggle svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .music-toggle:focus-visible {
+        outline: 3px solid var(--lav-500);
+        outline-offset: 3px;
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        clip-path: inset(50%);
+      }
+
+      .invitation-section .invitation-inner {
+        margin-top: 50px;
+        padding: 0 50px;
+      }
+
+      .invitation-inner > .invitation-arabic {
+        direction: rtl;
+        unicode-bidi: plaintext;
+        text-align: center;
+        font-family: Tahoma, Arial, sans-serif;
+        line-height: 2;
+        overflow-wrap: anywhere;
+        opacity: 1;
+        animation: none;
+      }
+
+      @media (max-width: 500px) {
+        .invitation-section .invitation-inner {
+          padding-right: 16px;
+          padding-left: 16px;
+        }
+      }
+
+      .countdown-section[aria-labelledby="countdown-title"] {
+        margin-top: 0;
+        padding-top: 2rem;
+      }
+
+      .countdown-rings {
+        flex-wrap: nowrap;
+        gap: clamp(0.15rem, 1vw, 0.6rem);
+      }
+
+      .countdown-ring-item {
+        flex: 0 1 82px;
+        min-width: 0;
+        gap: 0.35rem;
+      }
+
+      .countdown-ring-svg {
+        width: clamp(48px, 18vw, 82px);
+        height: clamp(48px, 18vw, 82px);
+      }
+
+      .countdown-ring-label {
+        letter-spacing: 0.08em;
+        font-size: clamp(0.38rem, 2vw, 0.52rem);
+      }
+
+      @media (max-width: 500px) {
+        .countdown-rings {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 0.25rem;
+          width: 100%;
+          max-width: 360px;
+          margin-right: auto;
+          margin-left: auto;
+        }
+
+        .countdown-ring-item {
+          width: 100%;
+        }
+
+        .countdown-ring-svg {
+          width: clamp(44px, 16vw, 64px);
+          height: clamp(44px, 16vw, 64px);
+        }
+
+        .countdown-ring-label {
+          letter-spacing: 0.04em;
+          font-size: clamp(0.38rem, 2vw, 0.5rem);
+        }
+      }
+
+      .countdown-ring-item svg circle:first-child {
+        fill: var(--color-surface);
+      }
+
+      .countdown-ring-item svg circle:nth-child(2) {
+        fill: none;
+        stroke: var(--color-soft-blossom);
+        stroke-width: 3;
+      }
+
+      .countdown-ring-item svg text {
+        fill: var(--lav-900);
+        font-family: var(--ff-display);
+        font-size: 1.7rem;
+        font-weight: 300;
+      }
+
+      @keyframes textReveal {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes revealTextLine {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      .reveal-word {
+        animation: revealTextLine 0.45s ease both;
+      }
+
+      .countdown-section[aria-labelledby="countdown-title"] > :not(img) {
+        animation: textReveal 0.8s ease-out both;
+      }
+
+      .arch-frame {
+        height: 100dvh;
+        padding-bottom: 1rem;
+      }
+
+      .arch-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        height: 100%;
+        padding-bottom: clamp(0.5rem, 2vh, 1.5rem);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .countdown-section[aria-labelledby="countdown-title"] > :not(img) {
+          animation: none;
+        }
+
+        .reveal-word {
+          animation: none;
+          opacity: 1;
+        }
+      }
+
+      main[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="coverPage" type="button" aria-label="Lire la vidéo d’ouverture">
+      
+    </button>
+    <div id="videoOverlay">
+      <video
+        id="coverVideo"
+        src="./bg.mp4"
+        poster="./bg.PNG"
+        muted
+        playsinline
+        preload="auto"
+        aria-label="Vidéo d’ouverture de l’invitation"
+      >
+        Votre navigateur ne prend pas en charge la lecture vidéo.
+      </video>
+      <p id="audioError" role="status" hidden>
+        La musique n’a pas pu démarrer. Vous pourrez l’activer avec l’icône après la vidéo.
+      </p>
+      <div id="videoError" role="status" hidden>
+        La vidéo n’a pas pu démarrer.
+        <button id="skipVideo" type="button">Continuer vers l’invitation</button>
+      </div>
+    </div>
+    <main hidden>
+      <section class="hero-section">
+        <img
+          class="hero-bg-img"
+          src="./assets/cadre.png"
+          alt=""
+        />
+        <div class="arch-frame">
+          <div class="arch-inner">
+           
+          
+            <h1 class="hero-names">
+              <span class="name-primary" style="color: #3B2418;">Hicham</span>
+                <span class="name-primary">&</span>
+                <span class="name-primary" style="color: #3B2418;">Ihssen</span>
+            </h1>
+            <div class="hero-meta">
+              <time class="hero-date" datetime="2026-12-12T19:00" style="font-size: 1.1rem;">
+                26 décembre 2026
+              </time>
+              <div class="hero-scroll-hint">
+                <span>Découvrez tous les détails dans la suite de l'invitation</span>
+                <img
+                  class="hero-scroll-icon"
+                  src="./assets/icone.png"
+                  alt=""
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="invitation-section">
+ <img
+          class="wisteria-img"
+          src="./assets/ligne2.png"
+          alt=""
+        />
+        <div class="invitation-inner">
+         
+          <p class="invitation-text invitation-arabic" lang="ar" dir="rtl"> <br><br>
+السيد عزوز فريد يدعوكم إلى حفل زفاف إبنته الوحيدة 
+            <span class="invitation-bride-name" lang="en" dir="ltr">Ihssen</span>
+بارك الله هذا الزواج، وجعله مكلّلًا بالمحبة والسكينة والرحمة، ودامت بينهما المودة والوفاق          </p>
+       
+        </div>
+      </section>
+
+      <section class="countdown-section" aria-labelledby="countdown-title">
+                                                                                                              
+      
+        <p class="countdown-date">
+         ·  Samedi 26 décembre 2026 · <br><br><br> à partir de 16 h 00
+        </p>
+
+        <div class="countdown-rings" aria-label="Compte à rebours">
+          <div class="countdown-ring-item">
+            <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="40"></circle>
+              <circle cx="50" cy="50" r="44"></circle>
+              <text id="countdown-days" x="50" y="50" text-anchor="middle" dominant-baseline="central">00</text>
+            </svg>
+            <span class="countdown-ring-label">Jours</span>
+          </div>
+          <div class="countdown-ring-item">
+            <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="40"></circle>
+              <circle cx="50" cy="50" r="44"></circle>
+              <text id="countdown-hours" x="50" y="50" text-anchor="middle" dominant-baseline="central">00</text>
+            </svg>
+            <span class="countdown-ring-label">Heures</span>
+          </div>
+          <div class="countdown-ring-item">
+            <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="40"></circle>
+              <circle cx="50" cy="50" r="44"></circle>
+              <text id="countdown-minutes" x="50" y="50" text-anchor="middle" dominant-baseline="central">00</text>
+            </svg>
+            <span class="countdown-ring-label">Minutes</span>
+          </div>
+          <div class="countdown-ring-item">
+            <svg class="countdown-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="40"></circle>
+              <circle cx="50" cy="50" r="44"></circle>
+              <text id="countdown-seconds" x="50" y="50" text-anchor="middle" dominant-baseline="central">00</text>
+            </svg>
+            <span class="countdown-ring-label">Secondes</span>
+          </div>
+        </div>
+      </section>
+
+   
+
+      <div class="wisteria-divider">
+        <img
+          class="wisteria-img"
+          src="./assets/ligne.png"
+          alt=""
+        />
+      </div>
+
+      <section class="section lieu-section">
+        <div class="section-inner">
+          <p class="section-eyebrow"><br><br>Où nous rejoindre</p>
+          <h2 class="section-title">Le lieu de célébration</h2>
+          <p class="invitation-text">salle de dîner Malak</p>
+          <p>Alger</p>
+        
+          <div class="lieu-map-wrap">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3199.412667633591!2d3.0912153!3d36.68862029999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128fad45e675050d%3A0x7c9d2baf25a9a6e8!2z2YXYt9i52YUg2KfZhNij2YHYsdin2K0g2YXZhNin2YMgc2FsbGUgZGUgZMOubmVyIE1hbGFr!5e0!3m2!1sfr!2sdz!4v1796302496877!5m2!1sfr!2sdz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+
+            <a
+            class="lieu-btn"
+            href="https://maps.app.goo.gl/7C37wQvqFF223e8T7"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Voir sur Google Maps →
+          </a>
+        </div>
+      </section>
+
+      <section class="fontaine-section">
+
+         <img
+              class="bismillah-img"
+              src="./assets/baraka.png"
+              alt="Bismillah"
+            />
+
+             <p class="invitation-text">
+            Au plaisir de vous accueillir et de partager avec vous ce merveilleux moment </p>
+
+        <img
+          class="fontaine-img"
+          src="./assets/image.png"
+          alt="Fontaine"
+        />
+      </section>
+
+    
+      <audio id="invitationMusic" src="./musiqu.mp3" preload="none" loop></audio>
+      <button
+        id="musicToggle"
+        class="music-toggle"
+        type="button"
+        aria-label="Activer la musique"
+        aria-pressed="false"
+        title="Activer la musique"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <span class="visually-hidden">Musique</span>
+      </button>
+      <p id="musicStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+    <script>
+      const coverPage = document.getElementById("coverPage");
+      const videoOverlay = document.getElementById("videoOverlay");
+      const coverVideo = document.getElementById("coverVideo");
+      const videoError = document.getElementById("videoError");
+      const audioError = document.getElementById("audioError");
+      const mainContent = document.querySelector("main");
+      const invitationMusic = document.getElementById("invitationMusic");
+      const musicToggle = document.getElementById("musicToggle");
+      const musicStatus = document.getElementById("musicStatus");
+      const countdownTarget = new Date(2026, 11, 26, 14, 0, 0);
+
+      function updateCountdown() {
+        const remaining = Math.max(0, countdownTarget.getTime() - Date.now());
+        const days = Math.floor(remaining / 86400000);
+        const hours = Math.floor((remaining % 86400000) / 3600000);
+        const minutes = Math.floor((remaining % 3600000) / 60000);
+        const seconds = Math.floor((remaining % 60000) / 1000);
+
+        document.getElementById("countdown-days").textContent = String(days);
+        document.getElementById("countdown-hours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("countdown-minutes").textContent = String(minutes).padStart(2, "0");
+        document.getElementById("countdown-seconds").textContent = String(seconds).padStart(2, "0");
+      }
+
+      function revealTextLineByLine() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const targets = mainContent.querySelectorAll(
+          ".hero-tagline, .hero-names, .section-eyebrow, .section-title, .invitation-text:not(.invitation-arabic), .invitation-date, .countdown-title, .countdown-date, .timeline-content h3, .timeline-content p, .lieu-btn"
+        );
+
+        targets.forEach((target) => {
+          if (target.dataset.lineRevealApplied) return;
+
+          const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+          const textNodes = [];
+          while (walker.nextNode()) {
+            if (walker.currentNode.textContent.trim()) textNodes.push(walker.currentNode);
+          }
+
+          textNodes.forEach((textNode) => {
+            const fragment = document.createDocumentFragment();
+            const parts = textNode.textContent.match(/\s+|[^\s]+/g) || [];
+            parts.forEach((part) => {
+              if (/^\s+$/.test(part)) {
+                fragment.append(document.createTextNode(part));
+              } else {
+                const word = document.createElement("span");
+                word.className = "reveal-word";
+                word.textContent = part;
+                fragment.append(word);
+              }
+            });
+            textNode.replaceWith(fragment);
+          });
+
+          target.dataset.lineRevealApplied = "true";
+        });
+
+        requestAnimationFrame(() => {
+          targets.forEach((target) => {
+            const words = [...target.querySelectorAll(".reveal-word")];
+            const lineTops = [];
+
+            words.forEach((word) => {
+              const top = Math.round(word.getBoundingClientRect().top);
+              let lineIndex = lineTops.findIndex((lineTop) => Math.abs(lineTop - top) <= 2);
+              if (lineIndex === -1) {
+                lineTops.push(top);
+                lineIndex = lineTops.length - 1;
+              }
+              word.style.animationDelay = `${lineIndex * 0.22}s`;
+            });
+          });
+        });
+      }
+
+      function revealTimelineOnScroll() {
+        const items = mainContent.querySelectorAll(".timeline-item");
+
+        if (
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          mainContent.dataset.timelineRevealReady
+        ) {
+          return;
+        }
+
+        mainContent.dataset.timelineRevealReady = "true";
+        const revealVisibleItems = () => {
+          const viewportHeight = window.innerHeight;
+
+          items.forEach((item) => {
+            if (item.classList.contains("is-visible")) return;
+
+            const bounds = item.getBoundingClientRect();
+            if (bounds.top < viewportHeight * 0.9 && bounds.bottom > viewportHeight * 0.1) {
+              item.classList.add("is-visible");
+            }
+          });
+
+          if ([...items].every((item) => item.classList.contains("is-visible"))) {
+            window.removeEventListener("scroll", revealVisibleItems);
+            window.removeEventListener("resize", revealVisibleItems);
+          }
+        };
+
+        window.addEventListener("scroll", revealVisibleItems, { passive: true });
+        window.addEventListener("resize", revealVisibleItems);
+        revealVisibleItems();
+      }
+
+      function showInvitation() {
+        videoOverlay.style.display = "none";
+        mainContent.hidden = false;
+        updateCountdown();
+        revealTextLineByLine();
+        revealTimelineOnScroll();
+      }
+
+      function showVideoError() {
+        videoError.hidden = false;
+        coverVideo.controls = true;
+      }
+
+      function setMusicPlaying(isPlaying) {
+        const label = isPlaying ? "Désactiver la musique" : "Activer la musique";
+        musicToggle.setAttribute("aria-label", label);
+        musicToggle.setAttribute("title", label);
+        musicToggle.setAttribute("aria-pressed", String(isPlaying));
+      }
+
+      coverPage.addEventListener("click", () => {
+        coverPage.hidden = true;
+        videoOverlay.style.display = "flex";
+        invitationMusic.play().then(() => {
+          setMusicPlaying(true);
+          musicStatus.textContent = "Musique activée.";
+        }).catch(() => {
+          audioError.hidden = false;
+          musicStatus.textContent = "La musique n’a pas pu démarrer. Vérifiez que le fichier audio est disponible.";
+        });
+        coverVideo.play().catch(showVideoError);
+      });
+
+      coverVideo.addEventListener("ended", showInvitation);
+      coverVideo.addEventListener("error", showVideoError);
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
+
+      musicToggle.addEventListener("click", () => {
+        if (invitationMusic.paused) {
+          invitationMusic.play().then(() => {
+            setMusicPlaying(true);
+            audioError.hidden = true;
+            musicStatus.textContent = "Musique activée.";
+          }).catch(() => {
+            musicStatus.textContent = "La musique n’a pas pu démarrer. Vérifiez que le fichier audio est disponible.";
+          });
+        } else {
+          invitationMusic.pause();
+          setMusicPlaying(false);
+          musicStatus.textContent = "Musique en pause.";
+        }
+      });
+
+      document
+        .getElementById("skipVideo")
+        .addEventListener("click", showInvitation);
+    </script>
+  </body>
+</html>
